@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4H Geschiedenis — Digitale tools</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:18px}
+body{font-family:system-ui,-apple-system,sans-serif;background:#1A1A2E;color:#F2F4F6;min-height:100vh}
+
+.header{background:#16213E;border-bottom:3px solid #D4A017;padding:2rem 2.5rem}
+.header h1{font-size:1.8rem;font-weight:700;color:#fff;margin-bottom:0.3rem}
+.header p{font-size:1rem;color:#888899}
+.header .accent{color:#D4A017;font-weight:600}
+
+.main{max-width:1100px;margin:0 auto;padding:2.5rem 1.5rem}
+.subtitle{font-size:1rem;color:#AAAACC;margin-bottom:2rem;font-style:italic}
+
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+
+.tool-card{background:#1E2A4A;border:1px solid #33335a;border-radius:16px;overflow:hidden;transition:transform 0.15s,box-shadow 0.15s;display:flex;flex-direction:column}
+.tool-card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,0.35)}
+
+.card-top{padding:1.4rem 1.5rem 1rem}
+.card-nr{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem}
+.card-title{font-size:1.25rem;font-weight:700;color:#fff;margin-bottom:0.6rem;line-height:1.2}
+.card-desc{font-size:0.92rem;color:#AAAACC;line-height:1.55}
+
+.card-qr{padding:1rem 1.5rem;display:flex;align-items:center;gap:1.2rem;border-top:1px solid #2a2a4a;margin-top:auto}
+.qr-wrap{background:#fff;border-radius:8px;padding:6px;flex-shrink:0}
+.qr-wrap canvas,.qr-wrap img{display:block;border-radius:4px}
+.qr-info{flex:1}
+.qr-info .ql{font-size:0.72rem;color:#888899;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.3rem;font-weight:600}
+.qr-info .url{font-size:0.78rem;color:#AAAACC;word-break:break-all;line-height:1.4}
+
+.open-btn{display:block;margin:0 1.5rem 1.5rem;padding:0.9rem;border-radius:10px;text-align:center;font-size:1rem;font-weight:700;text-decoration:none;transition:all 0.15s}
+.open-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+
+/* kleuren per tool */
+.t1 .card-nr{color:#378ADD}
+.t1 .card-top{border-top:4px solid #1F4E79}
+.t1 .open-btn{background:#1F4E79;color:#fff}
+
+.t2 .card-nr{color:#D4A017}
+.t2 .card-top{border-top:4px solid #8B6914}
+.t2 .open-btn{background:#8B6914;color:#fff}
+
+.t3 .card-nr{color:#E24B4A}
+.t3 .card-top{border-top:4px solid #A32D2D}
+.t3 .open-btn{background:#A32D2D;color:#fff}
+
+.footer{text-align:center;padding:2rem 1.5rem;font-size:0.82rem;color:#555577}
+.footer a{color:#888899;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Geschiedenis — digitale tools</h1>
+  <p><span class="accent">4 HAVO</span> &nbsp;·&nbsp; TK2 + TK3 &nbsp;·&nbsp; §8.3 Democratisering &amp; verzuiling</p>
+</div>
+
+<div class="main">
+  <p class="subtitle">Klik op een tool of scan de QR-code met je telefoon.</p>
+
+  <div class="tools">
+
+    <!-- TOOL 1 — TIJDLIJN -->
+    <div class="tool-card t1">
+      <div class="card-top">
+        <div class="card-nr">Tool 1 &nbsp;·&nbsp; Tijdlijn</div>
+        <div class="card-title">Tijdlijn democratisering<br>1814 – 1919</div>
+        <div class="card-desc">Klik op een jaar om te onthullen wat er gebeurde. Stap 1: welk event hoort bij dit jaar? Stap 2: welke stroming hoort erbij?</div>
+      </div>
+      <div class="card-qr">
+        <div class="qr-wrap" id="qr1"></div>
+        <div class="qr-info">
+          <div class="ql">Scan of klik</div>
+          <div class="url">bvooijen.github.io/4h-geschiedenis-tools/<br>tijdlijn_democratisering_v3.html</div>
+        </div>
+      </div>
+      <a class="open-btn" href="tijdlijn_democratisering_v3.html">Open tool →</a>
+    </div>
+
+    <!-- TOOL 2 — GRONDWETSTRIJD -->
+    <div class="tool-card t2">
+      <div class="card-top">
+        <div class="card-nr">Tool 2 &nbsp;·&nbsp; Spel</div>
+        <div class="card-title">Grondwetstrijd<br>1814 – 1919</div>
+        <div class="card-desc">Klassikaal spel: tweetallen strijden om punten met begrippen uit TK2 + TK3. Kies je vak, kies je inzet (3–8 pt) en bewijs je kennis.</div>
+      </div>
+      <div class="card-qr">
+        <div class="qr-wrap" id="qr2"></div>
+        <div class="qr-info">
+          <div class="ql">Scan of klik</div>
+          <div class="url">bvooijen.github.io/4h-geschiedenis-tools/<br>grondwetstrijd_spel_v2.html</div>
+        </div>
+      </div>
+      <a class="open-btn" href="grondwetstrijd_spel_v2.html">Open tool →</a>
+    </div>
+
+    <!-- TOOL 3 — GOED OF FOUT -->
+    <div class="tool-card t3">
+      <div class="card-top">
+        <div class="card-nr">Tool 3 &nbsp;·&nbsp; Oefening</div>
+        <div class="card-title">Goed of Fout?<br>TK3 herhaling</div>
+        <div class="card-desc">Beoordeel het antwoord van een klasgenoot: goed, half goed of fout? En hoe had het wél gemoeten? Gebaseerd op echte fouten uit de oefentoets.</div>
+      </div>
+      <div class="card-qr">
+        <div class="qr-wrap" id="qr3"></div>
+        <div class="qr-info">
+          <div class="ql">Scan of klik</div>
+          <div class="url">bvooijen.github.io/4h-geschiedenis-tools/<br>goed_of_fout_spel.html</div>
+        </div>
+      </div>
+      <a class="open-btn" href="goed_of_fout_spel.html">Open tool →</a>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  4 HAVO Geschiedenis &nbsp;·&nbsp; Calvijn College &nbsp;·&nbsp;
+  <a href="https://github.com/bvooijen/4h-geschiedenis-tools">GitHub</a>
+</div>
+
+<script>
+const base = "https://bvooijen.github.io/4h-geschiedenis-tools/";
+const tools = [
+  { id:"qr1", path:"tijdlijn_democratisering_v3.html" },
+  { id:"qr2", path:"grondwetstrijd_spel_v2.html" },
+  { id:"qr3", path:"goed_of_fout_spel.html" },
+];
+tools.forEach(tool => {
+  new QRCode(document.getElementById(tool.id), {
+    text: base + tool.path,
+    width: 90,
+    height: 90,
+    colorDark: "#1A1A2E",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.M
+  });
+});
+</script>
+</body>
+</html>

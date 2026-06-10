@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tijdlijn Democratisering 1814–1919</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:20px}
+body{font-family:system-ui,-apple-system,sans-serif;background:#1A1A2E;color:#F2F4F6;min-height:100vh;padding:0}
+
+.header{background:#16213E;border-bottom:2px solid #2a2a4a;padding:1.4rem 3rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.header-left h1{font-size:1.6rem;font-weight:500;color:#F2F4F6}
+.header-left p{font-size:0.85rem;color:#888899;margin-top:4px}
+
+.progress-wrap{display:flex;align-items:center;gap:24px}
+.progress-block{text-align:center}
+.progress-block .num{font-size:2rem;font-weight:500;color:#F2F4F6}
+.progress-block .lbl{font-size:0.65rem;color:#888899;text-transform:uppercase;letter-spacing:0.08em}
+.progress-bar-wrap{width:220px}
+.progress-bar-wrap .lbl{font-size:0.65rem;color:#888899;margin-bottom:6px}
+.progress-bar{height:8px;background:#2a2a4a;border-radius:4px;overflow:hidden}
+.progress-bar-inner{height:100%;border-radius:4px;transition:width 0.4s;background:linear-gradient(90deg,#185FA5,#EF9F27)}
+
+.fase-strip{display:flex;gap:0;background:#0f0f20;border-bottom:2px solid #2a2a4a}
+.fase-item{flex:1;padding:0.8rem 1.2rem;font-size:0.85rem;color:#888899;border-bottom:3px solid transparent;cursor:pointer;transition:all 0.15s;text-align:center}
+.fase-item.active{color:#F2F4F6;border-bottom-color:#378ADD}
+.fase-item .fase-num{display:inline-block;width:1.3rem;height:1.3rem;border-radius:50%;background:#2a2a4a;font-size:0.7rem;font-weight:500;line-height:1.3rem;text-align:center;margin-right:8px}
+.fase-item.active .fase-num{background:#378ADD;color:#fff}
+.fase-item.done .fase-num{background:#3B6D11;color:#fff}
+.fase-item.done{color:#97C459}
+
+.main{padding:2rem 3rem;max-width:1400px;margin:0 auto}
+
+.instruction-box{background:#16213E;border:1px solid #2a2a4a;border-left:5px solid #378ADD;border-radius:10px;padding:1rem 1.4rem;margin-bottom:1.5rem;font-size:0.9rem;color:#CADCFC;line-height:1.7}
+.instruction-box strong{color:#F2F4F6;font-size:1rem}
+
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:1.5rem}
+.leg{display:flex;align-items:center;gap:8px;font-size:0.85rem;color:#D3D1C7;background:#16213E;border:1px solid #2a2a4a;border-radius:8px;padding:7px 16px}
+.dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+
+.timeline{position:relative;padding-bottom:1rem}
+.tl-line{position:absolute;left:110px;top:0;bottom:0;width:3px;background:#2a2a4a}
+
+.event{display:flex;align-items:flex-start;margin-bottom:16px;position:relative}
+.year-col{width:110px;text-align:right;padding-right:22px;padding-top:14px;font-size:1rem;font-weight:500;color:#888899;flex-shrink:0}
+.dot-wrap{position:relative;width:0;flex-shrink:0}
+.tl-dot{position:absolute;left:-12px;top:14px;width:22px;height:22px;border-radius:50%;border:4px solid #1A1A2E;flex-shrink:0;transition:transform 0.2s}
+.event.step1-done .tl-dot,.event.step2-done .tl-dot{transform:scale(1.25)}
+
+.card-col{margin-left:30px;flex:1}
+.card{border-radius:12px;border:1px solid #2a2a4a;background:#16213E;overflow:hidden;transition:border-color 0.2s}
+.card:hover{border-color:#3a3a5a}
+
+.card-fase0{padding:1rem 1.4rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.card-fase0:hover .reveal-hint-text{color:#CADCFC}
+.mystery{font-size:1rem;font-weight:500;color:#444466;font-style:italic}
+.reveal-hint-text{font-size:0.8rem;color:#555577;transition:color 0.15s;white-space:nowrap}
+
+.card-content{padding:1rem 1.4rem;border-top:1px solid #2a2a4a;display:none}
+.card.step1-done .card-content,.card.step2-done .card-content{display:block}
+.card-title{font-size:1.1rem;font-weight:500;color:#F2F4F6;margin-bottom:6px}
+.card-sub{font-size:0.9rem;color:#B4B2A9;line-height:1.7}
+
+.card-fase2{padding:0.75rem 1.4rem;border-top:1px solid #2a2a4a;display:none;align-items:center;justify-content:space-between;gap:12px}
+.card.step1-done .card-fase2{display:flex}
+.card.step2-done .card-fase2{display:flex}
+.beweging-badge{font-size:0.8rem;padding:5px 14px;border-radius:8px;font-weight:500;display:none}
+.card.step2-done .beweging-badge{display:inline-block}
+.reveal-stroming-btn{font-size:0.8rem;padding:7px 16px;border-radius:8px;border:1px solid #3a3a5a;background:transparent;color:#888899;cursor:pointer;transition:all 0.15s;white-space:nowrap}
+.reveal-stroming-btn:hover{background:#2a2a4a;color:#F2F4F6}
+.card.step2-done .reveal-stroming-btn{display:none}
+
+.bottom-bar{display:flex;align-items:center;gap:12px;margin-top:2rem;padding-top:1.25rem;border-top:1px solid #2a2a4a;flex-wrap:wrap}
+.action-btn{font-size:0.8rem;padding:9px 20px;border-radius:10px;border:1px solid #3a3a5a;background:#16213E;color:#D3D1C7;cursor:pointer;transition:all 0.15s}
+.action-btn:hover{background:#2a2a4a;color:#F2F4F6}
+.action-btn.primary{background:#185FA5;border-color:#185FA5;color:#fff}
+.action-btn.primary:hover{background:#0C447C}
+
+.toast{position:fixed;bottom:32px;right:32px;background:#3B6D11;color:#EAF3DE;font-size:0.85rem;padding:12px 24px;border-radius:10px;opacity:0;transition:opacity 0.3s;pointer-events:none;z-index:100}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>Tijdlijn democratisering 1814–1919</h1>
+    <p>Twee stappen per event: eerst het jaar bespreken, dan de stroming bepalen</p>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-block">
+      <div class="num" id="score-events">0</div>
+      <div class="lbl">Events</div>
+    </div>
+    <div class="progress-block">
+      <div class="num" id="score-stromingen">0</div>
+      <div class="lbl">Stromingen</div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="lbl">Voortgang</div>
+      <div class="progress-bar"><div class="progress-bar-inner" id="prog-bar" style="width:0%"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="fase-strip">
+  <div class="fase-item active" id="fase1-tab">
+    <span class="fase-num">1</span>Wat gebeurde er in dit jaar?
+  </div>
+  <div class="fase-item" id="fase2-tab">
+    <span class="fase-num">2</span>Welke stroming hoort hierbij?
+  </div>
+  <div class="fase-item" id="fase3-tab">
+    <span class="fase-num">3</span>Overzicht &amp; nabespreking
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="instruction-box" id="instruction">
+    <strong>Stap 1 — Wat weet je van dit jaar?</strong><br>
+    Je ziet 11 jaren op de tijdlijn. Bespreek klassikaal: <em>wat weet je al over dit jaar?</em> Klik daarna op een kaart om te controleren.
+  </div>
+
+  <div class="legend">
+    <span class="leg"><span class="dot" style="background:#378ADD"></span>Liberalen</span>
+    <span class="leg"><span class="dot" style="background:#E24B4A"></span>Socialisten</span>
+    <span class="leg"><span class="dot" style="background:#639922"></span>Confessionelen</span>
+    <span class="leg"><span class="dot" style="background:#EF9F27"></span>Feministen</span>
+    <span class="leg"><span class="dot" style="background:#888780"></span>Geen specifieke stroming</span>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-line"></div>
+  </div>
+
+  <div class="bottom-bar">
+    <button class="action-btn" onclick="resetAll()">↺ Opnieuw beginnen</button>
+    <button class="action-btn" onclick="revealAllEvents()">Alle events onthullen</button>
+    <button class="action-btn primary" onclick="revealAllStromingen()">Alles onthullen</button>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const events = [
+  {year:1814,title:"Grondwet 1814",sub:"Koning krijgt veel macht. Ministers zijn verantwoordelijk aan de koning, niet aan het parlement. Het parlement heeft weinig in te brengen.",beweging:"geen",color:"#888780",badge:"Geen specifieke stroming",badgebg:"#2a2a3a",badgeclr:"#B4B2A9"},
+  {year:1830,title:"Belgische Opstand",sub:"België komt in opstand tegen het gezag van Willem I. Na jarenlange strijd erkent Nederland de onafhankelijkheid pas in 1839.",beweging:"geen",color:"#888780",badge:"Geen specifieke stroming",badgebg:"#2a2a3a",badgeclr:"#B4B2A9"},
+  {year:1840,title:"Willem I treedt af",sub:"Na aanhoudende kritiek op zijn bewind — verlies van België en huwelijksplannen met een katholieke gravin — treedt Willem I verbitterd af.",beweging:"geen",color:"#888780",badge:"Geen specifieke stroming",badgebg:"#2a2a3a",badgeclr:"#B4B2A9"},
+  {year:1845,title:"Misoogsten en sociale onrust",sub:"Aardappel- en graanoogsten mislukken. Honger, prijsstijgingen en demonstraties in Nederlandse steden. Journalisten leggen verband met het regeringsbeleid.",beweging:"geen",color:"#888780",badge:"Geen specifieke stroming",badgebg:"#2a2a3a",badgeclr:"#B4B2A9"},
+  {year:1848,title:"Grondwetsherziening Thorbecke",sub:"Ministeriële verantwoordelijkheid, censuskiesrecht en onschendbaarheid van de koning worden ingevoerd. De liberalen boeken hun grootste politieke overwinning.",beweging:"liberalen",color:"#378ADD",badge:"Liberalen",badgebg:"#0C447C",badgeclr:"#B5D4F4"},
+  {year:1883,title:"Aletta Jacobs geweigerd",sub:"Jacobs meldt zich aan als verkiezingskandidaat. Amsterdam weigert haar. Rechtszaak verloren: 'Nederlanders' in de wet betekent wettelijk alleen mannen.",beweging:"feministen",color:"#EF9F27",badge:"Feministen",badgebg:"#633806",badgeclr:"#FAC775"},
+  {year:1887,title:"Grondwetswijziging: 'kentekenen van geschiktheid'",sub:"Censuskiesrecht wordt vervangen door een vager criterium. De deur naar uitbreiding van het kiesrecht gaat op een kier.",beweging:"liberalen",color:"#378ADD",badge:"Liberalen",badgebg:"#0C447C",badgeclr:"#B5D4F4"},
+  {year:1894,title:"SDAP opgericht",sub:"Eerste socialistische politieke partij in Nederland. Strijdt voor algemeen kiesrecht en betere arbeidsomstandigheden.",beweging:"socialisten",color:"#E24B4A",badge:"Socialisten",badgebg:"#791F1F",badgeclr:"#F7C1C1"},
+  {year:1894,title:"VVK opgericht",sub:"Vereeniging voor Vrouwenkiesrecht organiseert petities, vergaderingen en publicaties. Aletta Jacobs speelt een centrale rol.",beweging:"feministen",color:"#EF9F27",badge:"Feministen",badgebg:"#633806",badgeclr:"#FAC775"},
+  {year:1917,title:"Pacificatie 1917",sub:"Schoolstrijd opgelost (gelijke subsidie bijzonder onderwijs) én algemeen mannenkiesrecht ingevoerd. Drie bewegingen bereiken tegelijk hun doel.",beweging:"confessionelen",color:"#639922",badge:"Confessionelen + Socialisten",badgebg:"#27500A",badgeclr:"#C0DD97"},
+  {year:1919,title:"Actief vrouwenkiesrecht",sub:"Vrouwen krijgen het recht om te stemmen — twee jaar na de mannen. Einde van een strijd die in 1883 begon met Aletta Jacobs.",beweging:"feministen",color:"#EF9F27",badge:"Feministen",badgebg:"#633806",badgeclr:"#FAC775"}
+];
+
+let stateEvents = events.map(() => 0);
+
+function build() {
+  const tl = document.querySelector('.timeline');
+  tl.innerHTML = '<div class="tl-line"></div>';
+  events.forEach((e, i) => {
+    const state = stateEvents[i];
+    const div = document.createElement('div');
+    div.className = 'event' + (state >= 1 ? ' step1-done' : '') + (state >= 2 ? ' step2-done' : '');
+    div.innerHTML = `
+      <div class="year-col">${e.year}</div>
+      <div class="dot-wrap">
+        <div class="tl-dot" style="background:${state >= 2 ? e.color : state >= 1 ? '#444466' : '#2a2a4a'}"></div>
+      </div>
+      <div class="card-col">
+        <div class="card${state >= 1 ? ' step1-done' : ''}${state >= 2 ? ' step2-done' : ''}">
+          <div class="card-fase0" onclick="revealEvent(${i})" style="${state >= 1 ? 'cursor:default' : ''}">
+            ${state === 0
+              ? `<span class="mystery">Wat gebeurde er in ${e.year}? Klik om te onthullen...</span><span class="reveal-hint-text">klik →</span>`
+              : `<span style="font-size:0.8rem;color:#555577;font-style:italic">Event onthuld</span><span style="font-size:0.9rem;color:#639922">✓</span>`}
+          </div>
+          <div class="card-content">
+            <div class="card-title">${e.title}</div>
+            <div class="card-sub">${e.sub}</div>
+          </div>
+          <div class="card-fase2">
+            <span class="beweging-badge" style="background:${e.badgebg};color:${e.badgeclr}">${e.badge}</span>
+            <button class="reveal-stroming-btn" onclick="revealStroming(event,${i})">Welke stroming? Onthullen →</button>
+          </div>
+        </div>
+      </div>`;
+    tl.appendChild(div);
+  });
+  updateProgress();
+  updateFaseTabs();
+}
+
+function revealEvent(i) {
+  if (stateEvents[i] >= 1) return;
+  stateEvents[i] = 1;
+  build();
+  showToast("Event onthuld — welke stroming hoort hierbij?");
+}
+
+function revealStroming(e, i) {
+  e.stopPropagation();
+  if (stateEvents[i] >= 2) return;
+  stateEvents[i] = 2;
+  build();
+  showToast("Stroming onthuld ✓");
+}
+
+function revealAllEvents() {
+  stateEvents = stateEvents.map(s => Math.max(s, 1));
+  build();
+  updateInstruction(2);
+}
+
+function revealAllStromingen() {
+  stateEvents = stateEvents.map(() => 2);
+  build();
+  updateInstruction(3);
+}
+
+function resetAll() {
+  stateEvents = events.map(() => 0);
+  build();
+  updateInstruction(1);
+}
+
+function updateProgress() {
+  const ev = stateEvents.filter(s => s >= 1).length;
+  const st = stateEvents.filter(s => s >= 2).length;
+  document.getElementById('score-events').textContent = ev;
+  document.getElementById('score-stromingen').textContent = st;
+  document.getElementById('prog-bar').style.width = Math.round((ev + st) / (events.length * 2) * 100) + '%';
+}
+
+function updateFaseTabs() {
+  const ev = stateEvents.filter(s => s >= 1).length;
+  const st = stateEvents.filter(s => s >= 2).length;
+  document.getElementById('fase1-tab').className = 'fase-item' + (ev === events.length ? ' done' : ' active');
+  document.getElementById('fase2-tab').className = 'fase-item' + (ev === events.length && st < events.length ? ' active' : st === events.length ? ' done' : '');
+  document.getElementById('fase3-tab').className = 'fase-item' + (st === events.length ? ' active' : '');
+}
+
+function updateInstruction(fase) {
+  const box = document.getElementById('instruction');
+  const styles = ['#378ADD','#EF9F27','#639922'];
+  const content = [
+    '<strong>Stap 1 — Wat weet je van dit jaar?</strong><br>Je ziet 11 jaren op de tijdlijn. Bespreek klassikaal: <em>wat weet je al over dit jaar?</em> Klik daarna op een kaart om te controleren.',
+    '<strong>Stap 2 — Welke stroming hoort hierbij?</strong><br>Alle events zijn onthuld. Bespreek per event: <em>welke stroming streed hiervoor, en waarom?</em> Klik op "Welke stroming?" om te controleren.',
+    '<strong>Stap 3 — Nabespreking</strong><br>Alle stromingen zijn zichtbaar. Bespreek: <em>welke beweging deed het meeste voor democratisering? Welke strijd duurde het langst?</em>'
+  ];
+  box.style.borderLeftColor = styles[fase - 1];
+  box.innerHTML = content[fase - 1];
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+build();
+</script>
+</body>
+</html>
